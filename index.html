@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Aishubee — From Abi</title>
+  <meta name="description" content="A New Year 2027 bouquet of tulips and roses with an unrolling parchment love letter, celebrating how special you are and starting fresh with fewer fights and all past arguments forgotten." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=La+Belle+Aurore&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-sealed">
+
+  <!-- Inline SVG Filters for authentic deckle/torn paper & subtle grain -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.25  0 0 0 0.055 0" />
+      </filter>
+      <filter id="deckle-edge" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="deckle-soft" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <linearGradient id="flight-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9e3a4b" />
+        <stop offset="50%" stop-color="#b68d4c" />
+        <stop offset="100%" stop-color="#5c7457" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Subtle paper texture overlay & twilight starfield -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+  <div class="dappled-light" aria-hidden="true"></div>
+  <div class="twilight-sky" aria-hidden="true">
+    <div class="crescent-moon"></div>
+    <canvas id="stars-canvas"></canvas>
+  </div>
+
+  <!-- Full-viewport petal particle canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       WAX-SEALED ENVELOPE CURTAIN (Opening Ritual)
+       ========================================================= -->
+  <div class="envelope-curtain" id="envelope-curtain" role="dialog" aria-modal="true" aria-label="Unwrap your bouquet">
+    <div class="envelope-flap envelope-flap--top" aria-hidden="true">
+      <div class="flap-stitch"></div>
+    </div>
+    <div class="envelope-flap envelope-flap--bottom" aria-hidden="true">
+      <div class="flap-stitch"></div>
+    </div>
+    <div class="envelope-center">
+      <p class="envelope-eyebrow">New Year’s Letter · January 1, 2027</p>
+      <p class="envelope-recipient" id="envelope-recipient">For Aishubee</p>
+      <h1 class="envelope-title">A New Year bouquet<br /><em>just for you</em></h1>
+      <button type="button" class="wax-seal-btn" id="wax-seal-btn" aria-label="Break the wax seal to unwrap your bouquet">
+        <span class="wax-seal-glow" aria-hidden="true"></span>
+        <span class="wax-seal">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" aria-hidden="true">
+            <path d="M32 52C32 52 17 42.5 17 29.5C17 23 21.5 18 26.8 18C29.7 18 31.3 19.6 32 21.2C32.7 19.6 34.3 18 37.2 18C42.5 18 47 23 47 29.5C47 42.5 32 52 32 52Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            <path d="M32 52V28" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+            <path d="M32 39C28 38.2 25.2 35.8 23.5 33" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+            <path d="M32 35C36 34.2 38.8 31.8 40.5 29" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </span>
+      </button>
+      <p class="envelope-hint">Tap the wax seal to open 2027 together</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL FLOATING CONTROLS (Top-right)
+       ========================================================= -->
+  <nav class="floating-controls" aria-label="Experience controls">
+    <button type="button" class="ctrl-pill" id="theme-toggle" title="Toggle Same Moon night mode" aria-label="Toggle twilight mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span class="ctrl-label" id="theme-label">Same Moon</span>
+    </button>
+
+    <button type="button" class="ctrl-pill" id="sound-toggle" title="Play gentle music box chime" aria-label="Toggle ambient music box sound" aria-pressed="false">
+      <svg class="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+        <line x1="3" y1="3" x2="21" y2="21"/>
+      </svg>
+      <svg class="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <span class="ctrl-label">Chimes</span>
+    </button>
+
+    <button type="button" class="ctrl-pill" id="personalize-toggle" title="Personalize names, date &amp; letter" aria-label="Personalize this bouquet and letter">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+        <line x1="16" y1="8" x2="2" y2="22"/>
+        <line x1="17.5" y1="15" x2="9" y2="15"/>
+      </svg>
+      <span class="ctrl-label">Personalize</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       LEFT VERTICAL SCROLL RIBBON (Chapter progress)
+       ========================================================= -->
+  <aside class="scroll-ribbon" aria-label="Reading progress">
+    <div class="ribbon-track">
+      <div class="ribbon-fill" id="ribbon-fill"></div>
+    </div>
+    <ul class="ribbon-stops">
+      <li><a href="#hero" data-section="hero" class="is-active"><span class="stop-dot"></span><span class="stop-name">New Year</span></a></li>
+      <li><a href="#stems" data-section="stems"><span class="stop-dot"></span><span class="stop-name">Why You</span></a></li>
+      <li><a href="#letter" data-section="letter"><span class="stop-dot"></span><span class="stop-name">The Letter</span></a></li>
+      <li><a href="#miles" data-section="miles"><span class="stop-dot"></span><span class="stop-name">The Miles</span></a></li>
+      <li><a href="#promises" data-section="promises"><span class="stop-dot"></span><span class="stop-name">2027 Vows</span></a></li>
+      <li><a href="#keepsake" data-section="keepsake"><span class="stop-dot"></span><span class="stop-name">Clean Slate</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- =========================================================
+       MAIN PAPER EXPERIENCE
+       ========================================================= -->
+  <main class="page-sheet" id="main-content">
+
+    <!-- ACT I: HERO — UNWRAPPING THE BOUQUET -->
+    <section class="hero section" id="hero">
+      <div class="hero-inner">
+        <div class="hero-copy reveal-stagger">
+          <div class="postmark-badge">
+            <span class="postmark-circle">
+              <span>JAN</span>
+              <strong>01</strong>
+              <span id="postmark-year">2027</span>
+            </span>
+            <span class="postmark-meta">Happy New Year 2027 · <span id="hero-to-label">For Aishubee</span></span>
+          </div>
+
+          <h1 class="hero-title">
+            Happy New Year,<br />
+            <em class="script-accent">my special person.</em>
+          </h1>
+
+          <p class="hero-lead">
+            As 2027 begins, please don’t get sad about not getting physical flowers tonight—I promise I’ll make it up to you with real ones right in your hands. For now, here are your tulips and roses wrapped in paper, with a clean slate, fewer fights, and all past arguments forgotten.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#stems" class="btn-primary">
+              <span>See why you’re so special</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </a>
+            <a href="#letter" class="btn-ghost">Unroll my 2027 letter</a>
+          </div>
+
+          <p class="hero-footnote" id="hero-from-line">Entering 2027 with a clean slate &amp; all of Abi’s love.</p>
+        </div>
+
+        <div class="hero-visual" id="hero-visual">
+          <!-- Kraft paper wrapping wings that unfold on scroll -->
+          <div class="wrap-wing wrap-wing--left" id="wrap-wing-left" aria-hidden="true"></div>
+          <div class="wrap-wing wrap-wing--right" id="wrap-wing-right" aria-hidden="true"></div>
+          <div class="wrap-doily" aria-hidden="true"></div>
+
+          <figure class="bouquet-frame" id="bouquet-frame">
+            <img
+              src="assets/bouquet-hero.jpg"
+              alt="A hand-tied watercolor bouquet of pink, coral, and cream tulips paired with crimson and blush garden roses, wrapped in kraft paper and a burgundy silk ribbon"
+              class="bouquet-img"
+              id="bouquet-img"
+              decoding="async"
+            />
+            <div class="ribbon-tag" aria-hidden="true">
+              <span class="tag-hole"></span>
+              <span class="tag-text" id="tag-text">For Aishubee · 2027</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll to unroll the paper</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </section>
+
+    <!-- Torn paper transition divider -->
+    <div class="torn-divider" aria-hidden="true"></div>
+
+    <!-- ACT II: INTERACTIVE STEMS — "EVERY STEM MEANS SOMETHING" -->
+    <section class="stems section" id="stems">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="chapter-kicker">Chapter I · Herbarium Notes</p>
+          <h2 class="section-title">Six stems for how <em>special you are</em></h2>
+          <p class="section-sub">Every rose and tulip carries a reminder of what makes you irreplaceable—and what I’m promising you in 2027.</p>
+        </header>
+
+        <div class="botanical-grid" id="botanical-grid">
+          <article class="stem-card reveal-up" data-stem="crimson-rose" style="--tilt:-1.6deg;" tabindex="0" role="button" aria-label="Open note for Velvet Crimson Rose">
+            <span class="washi-tape washi-tape--rose" aria-hidden="true"></span>
+            <div class="stem-plate">
+              <img src="assets/rose-crimson.jpg" alt="Watercolor illustration of a deep crimson garden rose" loading="lazy" />
+            </div>
+            <div class="stem-meta">
+              <span class="stem-latin">Rosa × hybrida</span>
+              <h3 class="stem-name">Velvet Crimson Rose</h3>
+              <p class="stem-meaning">For how deeply I choose you</p>
+              <span class="stem-cta">Read note →</span>
+            </div>
+          </article>
+
+          <article class="stem-card reveal-up" data-stem="blush-rose" style="--tilt:1.2deg;" tabindex="0" role="button" aria-label="Open note for Blush Garden Rose">
+            <span class="washi-tape washi-tape--cream" aria-hidden="true"></span>
+            <div class="stem-plate">
+              <img src="assets/rose-blush.jpg" alt="Watercolor illustration of a soft blush pink garden rose" loading="lazy" />
+            </div>
+            <div class="stem-meta">
+              <span class="stem-latin">Rosa centifolia</span>
+              <h3 class="stem-name">Blush Garden Rose</h3>
+              <p class="stem-meaning">For gentler words in 2027</p>
+              <span class="stem-cta">Read note →</span>
+            </div>
+          </article>
+
+          <article class="stem-card reveal-up" data-stem="pink-tulip" style="--tilt:-0.9deg;" tabindex="0" role="button" aria-label="Open note for Soft Pink Tulip">
+            <span class="washi-tape washi-tape--sage" aria-hidden="true"></span>
+            <div class="stem-plate">
+              <img src="assets/tulip-pink.jpg" alt="Watercolor illustration of a soft pink French tulip" loading="lazy" />
+            </div>
+            <div class="stem-meta">
+              <span class="stem-latin">Tulipa gesneriana</span>
+              <h3 class="stem-name">Soft Pink Tulip</h3>
+              <p class="stem-meaning">For leaving old fights behind</p>
+              <span class="stem-cta">Read note →</span>
+            </div>
+          </article>
+
+          <article class="stem-card reveal-up" data-stem="coral-tulip" style="--tilt:1.8deg;" tabindex="0" role="button" aria-label="Open note for Coral Parrot Tulip">
+            <span class="washi-tape washi-tape--rose" aria-hidden="true"></span>
+            <div class="stem-plate">
+              <img src="assets/tulip-coral.jpg" alt="Watercolor illustration of a warm coral-peach parrot tulip" loading="lazy" />
+            </div>
+            <div class="stem-meta">
+              <span class="stem-latin">Tulipa 'Parrot'</span>
+              <h3 class="stem-name">Coral Parrot Tulip</h3>
+              <p class="stem-meaning">For the light you bring</p>
+              <span class="stem-cta">Read note →</span>
+            </div>
+          </article>
+
+          <article class="stem-card reveal-up" data-stem="cream-tulip" style="--tilt:-1.3deg;" tabindex="0" role="button" aria-label="Open note for Ivory Cream Tulip">
+            <span class="washi-tape washi-tape--cream" aria-hidden="true"></span>
+            <div class="stem-plate">
+              <img src="assets/tulip-cream.jpg" alt="Watercolor illustration of an ivory cream tulip" loading="lazy" />
+            </div>
+            <div class="stem-meta">
+              <span class="stem-latin">Tulipa 'Ivory'</span>
+              <h3 class="stem-name">Ivory Cream Tulip</h3>
+              <p class="stem-meaning">For our clean slate</p>
+              <span class="stem-cta">Read note →</span>
+            </div>
+          </article>
+
+          <article class="stem-card reveal-up" data-stem="eucalyptus" style="--tilt:1deg;" tabindex="0" role="button" aria-label="Open note for Eucalyptus and Baby's Breath">
+            <span class="washi-tape washi-tape--sage" aria-hidden="true"></span>
+            <div class="stem-plate">
+              <img src="assets/eucalyptus.jpg" alt="Watercolor illustration of silver-dollar eucalyptus and white baby's breath" loading="lazy" />
+            </div>
+            <div class="stem-meta">
+              <span class="stem-latin">Eucalyptus &amp; Gypsophila</span>
+              <h3 class="stem-name">Eucalyptus &amp; Baby’s Breath</h3>
+              <p class="stem-meaning">For peace &amp; fewer fights</p>
+              <span class="stem-cta">Read note →</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Keepsake ribbon tray -->
+        <div class="keepsake-tray reveal-up" id="keepsake-tray">
+          <div class="keepsake-tray-head">
+            <span class="tray-label">Your keepsake wrap</span>
+            <span class="tray-count" id="tray-count">0 of 6 stems tucked in</span>
+          </div>
+          <div class="tray-slots" id="tray-slots">
+            <span class="tray-empty" id="tray-empty">Tap any flower above to read its note and tuck it into your bouquet.</span>
+          </div>
+          <button type="button" class="btn-tie" id="tie-keepsake-btn" hidden>
+            Tie the ribbon &amp; shower petals ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: THE UNROLLING PARCHMENT SCROLL LETTER -->
+    <section class="letter-section section" id="letter">
+      <div class="container container--narrow">
+        <header class="section-header reveal-up">
+          <p class="chapter-kicker">Chapter II · Unroll the 2027 Parchment</p>
+          <h2 class="section-title">A New Year letter <em>for my favorite person</em></h2>
+          <p class="section-sub">Scroll slowly—the parchment unrolls line by line, with a clean slate for us.</p>
+          <button type="button" class="btn-unroll-skip" id="unroll-all-btn">Unroll the full scroll now</button>
+        </header>
+
+        <!-- Scroll-driven parchment wrapper -->
+        <div class="parchment-scroll-stage" id="parchment-stage">
+          <div class="parchment-scroll" id="parchment-scroll">
+            <!-- Top wooden & brass roller -->
+            <div class="scroll-roller scroll-roller--top" aria-hidden="true">
+              <span class="roller-finial roller-finial--left"></span>
+              <span class="roller-rod"></span>
+              <span class="roller-finial roller-finial--right"></span>
+              <span class="roller-shadow-top"></span>
+            </div>
+
+            <!-- Unrolling paper sheet -->
+            <div class="scroll-window" id="scroll-window">
+              <article class="scroll-paper" id="scroll-paper">
+                <div class="scroll-corner scroll-corner--tl" aria-hidden="true"></div>
+                <div class="scroll-corner scroll-corner--br" aria-hidden="true"></div>
+
+                <div class="letter-header">
+                  <p class="letter-dateline" id="letter-dateline">January 1, 2027 · A Fresh Page Together</p>
+                  <p class="letter-salutation" id="letter-salutation">My dearest Aishubee,</p>
+                </div>
+
+                <div class="letter-body" id="letter-body">
+                  <p class="ink-line">Happy New Year, my love. Out of every single day that passed in 2026 and every single day waiting ahead in 2027, the one constant that means everything to me is you. I don’t think you fully realize how extraordinarily special you are to me—how your laugh resets my whole mood, how your voice makes any room feel warm, and how deeply grateful I am that I get to step into a brand-new year calling you mine.</p>
+
+                  <p class="ink-line">Before we write a single memory into 2027, I want to be completely honest with you about the past year. We weren’t always perfect. There were fights, misunderstandings, tired tones, and nights when distance made small problems feel way too heavy. So right here, on the very first page of this New Year, I want to say it clearly: every single past fight is forgiven, let go, and forgotten. We are not carrying old hurt, old pride, or old arguments into 2027.</p>
+
+                  <p class="ink-line">This year, I promise you fewer fights and so much more peace. When things get tense or stressful, I want to pause before reacting, listen with patience instead of stubbornness, speak gently even when I’m upset, and remember that it’s always you and me against the problem—never against each other. If we ever stumble, we won’t let silence drag out; we’ll apologize faster, understand deeper, and choose love over ego.</p>
+
+                  <p class="ink-line">You deserve a love that feels safe, steady, and light—not heavy. And please don’t get sad about not getting physical flowers tonight. I know painted petals on a screen can’t sit in a vase on your desk in Magdeburg or smell like fresh roses, and I hate that I couldn’t hand them to you myself. But I promise I’ll make it up to you—with real tulips and roses right in your arms, and twice the hugs to match.</p>
+
+                  <p class="ink-line">So here is to our 2027: fewer fights, softer mornings, louder laughs, zero old grudges, and counting down the days until I finally make up for every missed bouquet in person. Thank you for being mine, Aishubee. Happy New Year, my heart.</p>
+                </div>
+
+                <div class="letter-signoff ink-line">
+                  <p class="signoff-closing">With a clean slate &amp; all my love in 2027,</p>
+                  <p class="signoff-name" id="letter-sender">Abi</p>
+                  <svg class="signature-flourish" viewBox="0 0 180 28" width="160" height="24" fill="none" aria-hidden="true">
+                    <path id="sig-path" d="M6 20 C 32 4, 62 26, 92 14 C 122 2, 148 22, 174 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <div class="mini-seal" aria-hidden="true">
+                    <span>♥</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Bottom rolling wooden cylinder -->
+            <div class="scroll-roller scroll-roller--bottom" id="bottom-roller" aria-hidden="true">
+              <span class="roller-shadow-bottom"></span>
+              <span class="roller-finial roller-finial--left"></span>
+              <span class="roller-rod"></span>
+              <span class="roller-finial roller-finial--right"></span>
+            </div>
+          </div>
+
+          <!-- Tucked P.S. slip -->
+          <div class="letter-ps reveal-up" id="letter-ps">
+            <span class="paperclip" aria-hidden="true"></span>
+            <p><strong>P.S.</strong> Every past fight stays behind in 2026. Only the love, the laughs, and the best parts of us walk into 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Torn paper divider -->
+    <div class="torn-divider torn-divider--flip" aria-hidden="true"></div>
+
+    <!-- ACT IV: ACROSS THE MILES — AIRMAIL POSTCARDS & FLIGHT PATH -->
+    <section class="miles section" id="miles">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="chapter-kicker">Chapter III · Postcards &amp; Time</p>
+          <h2 class="section-title">Different windows, <em>one sky</em></h2>
+          <p class="section-sub">A little paper airplane tracing the miles between where I am and where you are.</p>
+        </header>
+
+        <div class="postcards-bridge reveal-up">
+          <!-- Left Postcard -->
+          <article class="postcard postcard--from">
+            <div class="airmail-stripe" aria-hidden="true"></div>
+            <div class="postcard-stamp">
+              <span>FROM</span>
+              <span class="stamp-flower">✿</span>
+            </div>
+            <p class="postcard-kicker">From my window</p>
+            <h3 class="postcard-place" id="place-from">Ernakulam</h3>
+            <p class="postcard-note">Sending warmth, late-night thoughts, and a fresh bunch of tulips.</p>
+            <p class="postcard-clock" id="local-clock">— : —</p>
+          </article>
+
+          <!-- Animated SVG flight path -->
+          <div class="flight-path-wrap" aria-hidden="true">
+            <svg viewBox="0 0 320 120" class="flight-svg" id="flight-svg" fill="none">
+              <path id="flight-guide" d="M 10 88 Q 160 -20 310 88" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.32" />
+              <path id="flight-trace" d="M 10 88 Q 160 -20 310 88" stroke="url(#flight-grad)" stroke-width="2.2" stroke-linecap="round" />
+              <g id="paper-plane" transform="translate(10, 88)">
+                <path d="M-11 -6 L13 0 L-11 6 L-6 0 Z" fill="var(--rose-deep)" stroke="var(--paper-surface)" stroke-width="0.9"/>
+                <path d="M-6 0 L13 0" stroke="var(--paper-surface)" stroke-width="0.7" opacity="0.7"/>
+              </g>
+            </svg>
+            <span class="distance-pill" id="distance-pill">~7,350 km · Same moon</span>
+          </div>
+
+          <!-- Right Postcard -->
+          <article class="postcard postcard--to">
+            <div class="airmail-stripe" aria-hidden="true"></div>
+            <div class="postcard-stamp postcard-stamp--sage">
+              <span>TO</span>
+              <span class="stamp-flower">❀</span>
+            </div>
+            <p class="postcard-kicker">To your doorstep</p>
+            <h3 class="postcard-place" id="place-to">Magdeburg</h3>
+            <p class="postcard-note">Where my favorite smile lives, and where I’d rather be right now.</p>
+            <p class="postcard-clock" id="target-note">— : —</p>
+          </article>
+        </div>
+
+        <!-- Countdown luggage tag -->
+        <div class="countdown-ticket reveal-up" id="countdown-ticket">
+          <div class="ticket-punch" aria-hidden="true"></div>
+          <div class="ticket-head">
+            <span class="ticket-kicker">Next Boarding Pass · Until Real Flowers</span>
+            <h3 class="ticket-title" id="countdown-label">Until I make it up to you with real flowers</h3>
+          </div>
+          <div class="countdown-grid" aria-live="polite">
+            <div class="count-cell">
+              <span class="count-num" id="cd-days">00</span>
+              <span class="count-unit">Days</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">·</span>
+            <div class="count-cell">
+              <span class="count-num" id="cd-hours">00</span>
+              <span class="count-unit">Hours</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">·</span>
+            <div class="count-cell">
+              <span class="count-num" id="cd-mins">00</span>
+              <span class="count-unit">Minutes</span>
+            </div>
+            <span class="count-sep" aria-hidden="true">·</span>
+            <div class="count-cell">
+              <span class="count-num" id="cd-secs">00</span>
+              <span class="count-unit">Seconds</span>
+            </div>
+          </div>
+          <p class="ticket-foot" id="countdown-date-display">Set your real reunion date anytime in “Personalize” ✎</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: 2027 CLEAN SLATE RITUAL & PINNED PROMISES -->
+    <section class="promises section" id="promises">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="chapter-kicker">Chapter IV · Our 2027 Reset</p>
+          <h2 class="section-title">Less fights, <em>fresh pages &amp; vows</em></h2>
+          <p class="section-sub">Tap below to officially fold up every old argument from 2026 and leave it behind before the new year really begins.</p>
+        </header>
+
+        <!-- Interactive Clean Slate Card -->
+        <div class="clean-slate-card reveal-up" id="clean-slate-card">
+          <div class="slate-front" id="slate-front">
+            <span class="slate-kicker">Leave in 2026</span>
+            <div class="slate-tags">
+              <span>Past fights</span>
+              <span>Misunderstandings</span>
+              <span>Stubborn silences</span>
+              <span>Old hurt</span>
+              <span>Distance stress</span>
+            </div>
+            <p class="slate-note">Nothing on this slip gets to follow us into 2027.</p>
+            <button type="button" class="btn-primary btn-release" id="release-2026-btn">
+              <span>Forget all past fights &amp; seal 2027</span>
+              <span aria-hidden="true">✨</span>
+            </button>
+          </div>
+          <div class="slate-back" id="slate-back" hidden>
+            <span class="slate-kicker slate-kicker--fresh">Sealed for 2027 ✓</span>
+            <h3 class="slate-fresh-title">Completely clean slate.</h3>
+            <p class="slate-fresh-copy">Every past fight is officially left behind in 2026. This year belongs to softer tones, quicker hugs, deeper patience, and loving you the way you truly deserve.</p>
+            <button type="button" class="btn-ghost-sm" id="replay-slate-btn">Read the promise again</button>
+          </div>
+        </div>
+
+        <div class="notes-board">
+          <article class="pinned-note reveal-up" style="--note-tilt:-2.2deg;">
+            <span class="washi-tape washi-tape--sage" aria-hidden="true"></span>
+            <span class="note-num">01</span>
+            <h3>Past fights stay in 2026</h3>
+            <p>Every old argument, awkward silence, and bad night is forgiven and forgotten. Zero scorekeeping—just a fresh, honest start.</p>
+          </article>
+
+          <article class="pinned-note reveal-up" style="--note-tilt:1.8deg;">
+            <span class="washi-tape washi-tape--rose" aria-hidden="true"></span>
+            <span class="note-num">02</span>
+            <h3>Fewer fights, softer words</h3>
+            <p>When we disagree in 2027, we pause, take a breath, and remember we’re on the same team—choosing peace over ego.</p>
+          </article>
+
+          <article class="pinned-note reveal-up" style="--note-tilt:-1.1deg;">
+            <span class="washi-tape washi-tape--cream" aria-hidden="true"></span>
+            <span class="note-num">03</span>
+            <h3>Never forget how special you are</h3>
+            <p>I’ll remind you more often—not just on New Year’s, but on ordinary Tuesdays—how lucky I feel to love someone like you.</p>
+          </article>
+
+          <article class="pinned-note reveal-up" style="--note-tilt:2.1deg;">
+            <span class="washi-tape washi-tape--sage" aria-hidden="true"></span>
+            <span class="note-num">04</span>
+            <h3>Real tulips &amp; roses soon</h3>
+            <p>A real bouquet in your hands, two warm mugs on the same table, and long quiet walks with no screen between us.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VI: CLOSING KEEPSAKE -->
+    <section class="keepsake section" id="keepsake">
+      <div class="container container--narrow">
+        <div class="closing-card reveal-up">
+          <div class="closing-wax-mini" aria-hidden="true">♥</div>
+          <p class="chapter-kicker">Happy New Year 2027</p>
+          <h2 class="closing-title">Here’s to a gentler year,<br /><em>with you right beside me.</em></h2>
+          <p class="closing-text">Don’t be sad about not getting physical flowers tonight—I owe you a real bouquet of tulips and roses, and I promise I’ll make it up to you properly. Let’s leave every old fight in the past and love each other better every day of 2027.</p>
+
+          <div class="closing-actions">
+            <button type="button" class="btn-primary btn-shower" id="send-hug-btn">
+              <span>Toast to 2027 &amp; shower petals</span>
+              <span aria-hidden="true">✨</span>
+            </button>
+            <button type="button" class="btn-ghost" id="retie-btn">Re-tie the ribbon</button>
+          </div>
+
+          <p class="hug-response" id="hug-response" aria-live="polite"></p>
+        </div>
+
+        <footer class="site-footer">
+          <p>New Year 2027 bouquet in tulips, roses &amp; paper · <button type="button" class="footer-link" id="footer-personalize">Personalize &amp; share this link</button></p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FLOWER NOTE MODAL (Tucked Vellum Card)
+       ========================================================= -->
+  <div class="modal-backdrop" id="stem-modal" hidden aria-hidden="true">
+    <div class="vellum-modal" role="dialog" aria-modal="true" aria-labelledby="modal-stem-name">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close flower note">×</button>
+      <div class="modal-plate">
+        <img id="modal-stem-img" src="" alt="" />
+      </div>
+      <div class="modal-content">
+        <span class="modal-latin" id="modal-stem-latin"></span>
+        <h3 class="modal-title" id="modal-stem-name"></h3>
+        <p class="modal-meaning-tag" id="modal-stem-meaning"></p>
+        <p class="modal-note" id="modal-stem-note"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-primary" id="modal-collect-btn">Tuck into my bouquet</button>
+          <button type="button" class="btn-ghost" id="modal-next-btn">Next stem →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PERSONALIZE DRAWER (Make it truly hers + Shareable URL)
+       ========================================================= -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden aria-hidden="true">
+    <aside class="personalize-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-kicker">Customize this gift</p>
+          <h2 id="drawer-title">Personalize your bouquet</h2>
+        </div>
+        <button type="button" class="modal-close" id="drawer-close" aria-label="Close personalize panel">×</button>
+      </div>
+      <p class="drawer-intro">Make this letter hers. Everything updates live and stays saved on your browser—or copy a shareable link to send directly to her.</p>
+
+      <form id="personalize-form" class="drawer-form">
+        <label class="field">
+          <span>Her name (recipient)</span>
+          <input type="text" id="input-to" placeholder="e.g. Maya" maxlength="40" />
+        </label>
+        <label class="field">
+          <span>Your name (sender)</span>
+          <input type="text" id="input-from" placeholder="e.g. Aarav" maxlength="40" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>From city</span>
+            <input type="text" id="input-city-from" placeholder="e.g. Bengaluru" maxlength="32" />
+          </label>
+          <label class="field">
+            <span>To city</span>
+            <input type="text" id="input-city-to" placeholder="e.g. London" maxlength="32" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Distance note</span>
+            <input type="text" id="input-distance" placeholder="e.g. 5,000 miles · 1 heart" maxlength="40" />
+          </label>
+          <label class="field">
+            <span>Next reunion date</span>
+            <input type="date" id="input-date" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Custom parchment letter (blank lines separate paragraphs)</span>
+          <textarea id="input-letter" rows="7" placeholder="Write your own message here, or leave blank to keep the default letter..."></textarea>
+        </label>
+
+        <div class="drawer-actions">
+          <button type="submit" class="btn-primary">Save changes</button>
+          <button type="button" class="btn-secondary" id="copy-link-btn">Copy shareable link</button>
+          <button type="button" class="btn-ghost-sm" id="reset-defaults-btn">Reset to default</button>
+        </div>
+        <p class="drawer-status" id="drawer-status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
