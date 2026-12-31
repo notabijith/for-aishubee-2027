@@ -790,6 +790,25 @@ button, input, textarea {
   color: var(--rose-deep);
   display: inline-block;
   transform: rotate(-2deg);
+  position: relative;
+}
+
+.script-drawn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 4%;
+  bottom: 4px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rose-mid), var(--gold-brass), transparent);
+  transform-origin: left;
+  transform: scaleX(0);
+  opacity: 0.72;
+  transition: transform 1.2s 0.7s var(--ease-paper);
+}
+
+body:not(.is-sealed) .script-drawn::after {
+  transform: scaleX(1);
 }
 
 [data-theme="night"] .script-accent {
@@ -1702,6 +1721,236 @@ button, input, textarea {
   font-size: 0.78rem;
   color: #846f61;
   margin: 1.3rem 0 0;
+}
+
+/* =========================================================
+   3D FOLDED REASSURANCE LETTER (Magdeburg + Comparison)
+   ========================================================= */
+.folded-note-wrap {
+  max-width: 760px;
+  margin: 0 auto 2.6rem;
+  perspective: 1200px;
+}
+
+.folded-note-cover {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(110, 82, 58, 0.22);
+  border-radius: 12px;
+  padding: 2rem 1.8rem 1.8rem;
+  background: linear-gradient(180deg, #f8efe0 0%, #f1e3ce 50%, #f7eddd 100%);
+  color: #2d211c;
+  box-shadow: var(--shadow-paper);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  transition: transform 0.38s var(--ease-paper), box-shadow 0.38s, border-color 0.38s;
+}
+
+.folded-note-cover:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose-mid);
+  box-shadow: 0 28px 54px -20px rgba(48, 30, 20, 0.28);
+}
+
+.fold-crease--top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(110, 82, 58, 0.16) 50%, transparent 95%);
+  pointer-events: none;
+}
+
+.fold-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  font-weight: 600;
+}
+
+.fold-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #2d211c;
+  max-width: 560px;
+}
+
+.fold-hint {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #7c6456;
+  margin-top: 0.25rem;
+  transition: transform 0.3s var(--ease-paper);
+}
+
+.folded-note-cover:hover .fold-hint {
+  transform: translateY(2px);
+}
+
+.folded-note-inside {
+  display: grid;
+  grid-template-rows: 0fr;
+  transform-origin: top center;
+  transform: rotateX(-24deg);
+  opacity: 0;
+  transition:
+    grid-template-rows 0.75s var(--ease-paper),
+    transform 0.75s var(--ease-paper),
+    opacity 0.55s var(--ease-paper);
+}
+
+.folded-note-inside.is-open {
+  grid-template-rows: 1fr;
+  transform: rotateX(0deg);
+  opacity: 1;
+}
+
+.folded-note-sheet {
+  overflow: hidden;
+  background: var(--paper-card);
+  color: #2d211c;
+  border-radius: 0 0 14px 14px;
+  border: 1px solid rgba(110, 82, 58, 0.16);
+  border-top: none;
+  box-shadow: 0 24px 50px -20px rgba(45, 28, 18, 0.25);
+  margin-top: -6px;
+}
+
+.folded-note-inside.is-open .folded-note-sheet {
+  padding: 2.2rem clamp(1.4rem, 4vw, 2.5rem) 1.8rem;
+}
+
+.reassurance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8rem;
+}
+
+.reassurance-col {
+  position: relative;
+  text-align: left;
+}
+
+.reassurance-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  background: rgba(184, 77, 95, 0.11);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.reassurance-tag--sage {
+  color: var(--sage-deep);
+  background: rgba(97, 122, 92, 0.14);
+}
+
+.reassurance-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 500;
+  margin: 0 0 0.5rem;
+  color: #2d211c;
+}
+
+.reassurance-col p {
+  font-family: var(--font-letter);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: #4f3d33;
+  margin: 0;
+}
+
+.reassurance-footer {
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.48rem;
+  color: var(--rose-deep);
+  margin: 1.6rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px dashed rgba(143, 48, 65, 0.22);
+}
+
+@media (max-width: 680px) {
+  .reassurance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shimmer sweep on released Clean Slate card */
+.clean-slate-card.is-released::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(232, 200, 128, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: goldShimmer 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes goldShimmer {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Breathing wax seal glow inside closing card & letter signature */
+.mini-seal,
+.closing-wax-mini {
+  animation: sealBreathe 3.4s ease-in-out infinite;
+}
+
+@keyframes sealBreathe {
+  0%, 100% { box-shadow: 0 8px 18px -6px rgba(90, 20, 32, 0.48), 0 0 0 0 rgba(184, 77, 95, 0.22); }
+  50% { box-shadow: 0 10px 22px -6px rgba(90, 20, 32, 0.56), 0 0 0 8px rgba(184, 77, 95, 0); }
+}
+
+/* Subtle paper flutter stagger on pinned promise cards */
+.pinned-note.is-visible {
+  animation: paperSettle 0.8s var(--ease-paper) both;
+}
+
+.pinned-note:nth-child(2).is-visible { animation-delay: 0.08s; }
+.pinned-note:nth-child(3).is-visible { animation-delay: 0.16s; }
+.pinned-note:nth-child(4).is-visible { animation-delay: 0.24s; }
+
+@keyframes paperSettle {
+  0% { opacity: 0; transform: translateY(28px) rotate(calc(var(--note-tilt, 0deg) * 2.2)); }
+  100% { opacity: 1; transform: translateY(0) rotate(var(--note-tilt, 0deg)); }
+}
+
+/* Subtle ambient sparkles on tap / gentle pointer trail */
+.tap-spark {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 95;
+  transform: translate(-50%, -50%);
+  animation: sparkFade 0.9s var(--ease-paper) forwards;
+}
+
+@keyframes sparkFade {
+  0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.9); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, -26px))) scale(0.15); }
 }
 
 /* =========================================================
