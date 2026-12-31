@@ -839,99 +839,40 @@ body:not(.is-sealed) .script-drawn::after {
   margin: 0;
 }
 
-/* Hero Bouquet with Layered Peeking Stems, Aura & Scroll-Unfolding Wings */
+/* Hero Bouquet with Scroll-Unfolding Paper Wings */
 .hero-visual {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 500px;
-  padding: 1.5rem 1.5rem 0.5rem;
-  perspective: 1100px;
-}
-
-.bouquet-aura {
-  position: absolute;
-  width: 96%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 240, 224, 0.85) 0%,
-    rgba(235, 190, 192, 0.34) 42%,
-    rgba(222, 192, 132, 0.14) 68%,
-    transparent 78%
-  );
-  filter: blur(18px);
-  animation: auraPulse 6.5s ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: 0;
-}
-
-[data-theme="night"] .bouquet-aura {
-  background: radial-gradient(
-    circle,
-    rgba(246, 220, 166, 0.3) 0%,
-    rgba(218, 138, 152, 0.18) 44%,
-    transparent 72%
-  );
-}
-
-@keyframes auraPulse {
-  0% { transform: scale(0.94); opacity: 0.72; }
-  100% { transform: scale(1.08); opacity: 1; }
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  padding: 1rem;
 }
 
 .wrap-wing {
   position: absolute;
   width: 66%;
-  height: 76%;
-  top: 11%;
+  height: 78%;
+  top: 12%;
   background: linear-gradient(150deg, #dfc4a0 0%, #c8a275 100%);
   border-radius: 10px 42% 18px 26%;
   box-shadow: var(--shadow-paper);
-  opacity: 0.84;
+  opacity: 0.82;
   transition: transform 0.25s linear;
   pointer-events: none;
   z-index: 1;
 }
 
 .wrap-wing--left {
-  left: 5%;
+  left: 6%;
   transform: rotate(-11deg);
   border-radius: 36% 12px 24px 12px;
 }
 
 .wrap-wing--right {
-  right: 5%;
+  right: 6%;
   transform: rotate(11deg);
   background: linear-gradient(210deg, #e7d1b2 0%, #c7a073 100%);
-}
-
-.wrap-tissue {
-  position: absolute;
-  width: 58%;
-  height: 66%;
-  top: 8%;
-  background: linear-gradient(180deg, rgba(255, 251, 245, 0.92), rgba(244, 232, 214, 0.78));
-  border: 1px solid rgba(176, 136, 70, 0.16);
-  box-shadow: 0 18px 40px -20px rgba(48, 30, 18, 0.22);
-  pointer-events: none;
-  z-index: 2;
-  transition: transform 0.25s linear;
-}
-
-.wrap-tissue--left {
-  left: 9%;
-  border-radius: 46% 14px 20px 18px;
-  transform: rotate(-18deg);
-}
-
-.wrap-tissue--right {
-  right: 9%;
-  border-radius: 14px 46% 18px 20px;
-  transform: rotate(18deg);
+  z-index: 1;
 }
 
 .wrap-doily {
@@ -942,110 +883,7 @@ body:not(.is-sealed) .script-drawn::after {
   background: radial-gradient(circle, rgba(252, 248, 240, 0.96) 0%, rgba(244, 232, 212, 0.88) 100%);
   box-shadow: 0 24px 55px -24px rgba(55, 34, 20, 0.28);
   z-index: 2;
-  border: 1px dashed rgba(176, 136, 70, 0.3);
-  animation: doilyDrift 14s ease-in-out infinite alternate;
-}
-
-@keyframes doilyDrift {
-  0% { transform: rotate(-2deg) scale(0.99); }
-  100% { transform: rotate(2.5deg) scale(1.02); }
-}
-
-/* Peeking Watercolor Botanical Stems Behind Bouquet */
-.peek-stem {
-  position: absolute;
-  width: 118px;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  mix-blend-mode: multiply;
-  z-index: 2;
-  opacity: 0.9;
-  filter: drop-shadow(0 10px 18px rgba(48, 30, 20, 0.14));
-  transition: transform 0.28s linear, opacity 0.6s;
-}
-
-[data-theme="night"] .peek-stem {
-  mix-blend-mode: normal;
-  opacity: 0.86;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(246, 236, 219, 0.92) 32%, transparent 72%);
-  padding: 6px;
-}
-
-.peek-stem--tl {
-  top: 4%;
-  left: -4%;
-  transform: rotate(-28deg);
-  animation: stemSwayA 5.8s ease-in-out infinite alternate;
-}
-
-.peek-stem--tr {
-  top: 5%;
-  right: -4%;
-  transform: rotate(26deg) scaleX(-1);
-  animation: stemSwayB 6.4s ease-in-out infinite alternate;
-}
-
-.peek-stem--bl {
-  bottom: 18%;
-  left: -5%;
-  width: 124px;
-  transform: rotate(-36deg);
-  animation: stemSwayC 7.2s ease-in-out infinite alternate;
-}
-
-.peek-stem--br {
-  bottom: 16%;
-  right: -3%;
-  width: 108px;
-  transform: rotate(22deg);
-  animation: stemSwayD 6.1s ease-in-out infinite alternate;
-}
-
-@keyframes stemSwayA {
-  0% { margin-top: 0; }
-  100% { margin-top: -10px; }
-}
-@keyframes stemSwayB {
-  0% { margin-top: -4px; }
-  100% { margin-top: 8px; }
-}
-@keyframes stemSwayC {
-  0% { margin-left: 0; }
-  100% { margin-left: -8px; }
-}
-@keyframes stemSwayD {
-  0% { margin-top: 4px; }
-  100% { margin-top: -9px; }
-}
-
-/* Floating Golden Sunlit Motes / Fireflies */
-.bouquet-motes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.bouquet-motes span {
-  position: absolute;
-  left: var(--mx);
-  top: var(--my);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #f7df9d 0%, rgba(223, 155, 165, 0.7) 58%, transparent 100%);
-  box-shadow: 0 0 10px rgba(242, 200, 118, 0.65);
-  animation: moteFloat var(--ms, 7s) var(--md, 0s) ease-in-out infinite;
-  opacity: 0;
-}
-
-@keyframes moteFloat {
-  0% { transform: translateY(10px) scale(0.5); opacity: 0; }
-  30% { opacity: 0.9; }
-  70% { opacity: 0.65; }
-  100% { transform: translateY(-34px) scale(1.1); opacity: 0; }
+  border: 1px dashed rgba(176, 136, 70, 0.28);
 }
 
 .bouquet-frame {
@@ -1053,98 +891,27 @@ body:not(.is-sealed) .script-drawn::after {
   z-index: 3;
   margin: 0;
   width: min(100%, 420px);
-  padding: 18px 14px 22px;
+  padding: 16px 14px 20px;
   background: var(--plate-bg);
-  border-radius: 16px 20px 18px 22px;
+  border-radius: 14px 18px 16px 20px;
   box-shadow: var(--shadow-paper);
-  animation: gentleSway 6.5s ease-in-out infinite alternate;
+  animation: gentleSway 7s ease-in-out infinite alternate;
   transform-origin: bottom center;
-  border: 1px solid rgba(110, 82, 60, 0.14);
-  cursor: pointer;
-  overflow: visible;
-  transition: box-shadow 0.35s var(--ease-paper), transform 0.25s var(--ease-paper);
-}
-
-.bouquet-frame:hover {
-  box-shadow: 0 34px 68px -20px rgba(92, 42, 48, 0.34), 0 0 36px -10px rgba(226, 178, 120, 0.32);
-}
-
-.bouquet-frame.is-blooming {
-  animation: bouquetBloomPop 0.65s var(--ease-paper);
-}
-
-@keyframes bouquetBloomPop {
-  0% { transform: scale(1) rotate(0deg); }
-  32% { transform: scale(1.06) rotate(-2deg); }
-  68% { transform: scale(0.985) rotate(1.4deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-
-.bouquet-sheen {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    118deg,
-    transparent 24%,
-    rgba(255, 244, 224, 0.55) 48%,
-    rgba(255, 222, 226, 0.22) 54%,
-    transparent 72%
-  );
-  background-size: 240% 240%;
-  background-position: 180% 0;
-  pointer-events: none;
-  z-index: 4;
-  animation: sheenGlide 7.5s ease-in-out infinite;
-}
-
-@keyframes sheenGlide {
-  0%, 48% { background-position: 180% 0; }
-  100% { background-position: -80% 0; }
+  border: 1px solid rgba(110, 82, 60, 0.12);
 }
 
 @keyframes gentleSway {
-  0% { transform: rotate(-1.5deg) translateY(0) scale(1); }
-  50% { transform: rotate(0.4deg) translateY(-5px) scale(1.012); }
-  100% { transform: rotate(1.5deg) translateY(-2px) scale(1); }
+  0% { transform: rotate(-1.2deg) translateY(0); }
+  100% { transform: rotate(1.2deg) translateY(-6px); }
 }
 
 .bouquet-img {
-  position: relative;
-  z-index: 2;
   width: 100%;
   height: auto;
   border-radius: 8px;
   mix-blend-mode: multiply;
   user-select: none;
   pointer-events: none;
-  transition: transform 0.6s var(--ease-paper);
-}
-
-.bouquet-frame:hover .bouquet-img {
-  transform: scale(1.03);
-}
-
-.bouquet-tap-hint {
-  position: relative;
-  z-index: 5;
-  margin: 1.1rem 0 0;
-  font-family: var(--font-script);
-  font-size: 1.24rem;
-  color: var(--ink-muted);
-  opacity: 0.9;
-  animation: hintPulse 3.2s ease-in-out infinite;
-}
-
-@keyframes hintPulse {
-  0%, 100% { opacity: 0.62; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-2px); }
-}
-
-@media (max-width: 640px) {
-  .peek-stem { width: 78px; }
-  .peek-stem--bl { width: 84px; }
-  .peek-stem--br { width: 72px; }
 }
 
 .ribbon-tag {
