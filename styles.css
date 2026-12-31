@@ -839,51 +839,13 @@ body:not(.is-sealed) .script-drawn::after {
   margin: 0;
 }
 
-/* Hero Bouquet with Scroll-Unfolding Paper Wings */
+/* Hero Bouquet */
 .hero-visual {
   position: relative;
   display: grid;
   place-items: center;
   min-height: 460px;
   padding: 1rem;
-}
-
-.wrap-wing {
-  position: absolute;
-  width: 66%;
-  height: 78%;
-  top: 12%;
-  background: linear-gradient(150deg, #dfc4a0 0%, #c8a275 100%);
-  border-radius: 10px 42% 18px 26%;
-  box-shadow: var(--shadow-paper);
-  opacity: 0.82;
-  transition: transform 0.25s linear;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.wrap-wing--left {
-  left: 6%;
-  transform: rotate(-11deg);
-  border-radius: 36% 12px 24px 12px;
-}
-
-.wrap-wing--right {
-  right: 6%;
-  transform: rotate(11deg);
-  background: linear-gradient(210deg, #e7d1b2 0%, #c7a073 100%);
-  z-index: 1;
-}
-
-.wrap-doily {
-  position: absolute;
-  width: 84%;
-  aspect-ratio: 4/5;
-  border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
-  background: radial-gradient(circle, rgba(252, 248, 240, 0.96) 0%, rgba(244, 232, 212, 0.88) 100%);
-  box-shadow: 0 24px 55px -24px rgba(55, 34, 20, 0.28);
-  z-index: 2;
-  border: 1px dashed rgba(176, 136, 70, 0.28);
 }
 
 .bouquet-frame {
