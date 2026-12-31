@@ -56,6 +56,7 @@
     'Happy New Year, my love. Out of every single day that passed in 2026 and every single day waiting ahead in 2027, the one constant that means everything to me is you. I don’t think you fully realize how extraordinarily special you are to me—how your laugh resets my whole mood, how your voice makes any room feel warm, and how deeply grateful I am that I get to step into a brand-new year calling you mine.',
     'Before we write a single memory into 2027, I want to be completely honest with you about the past year. We weren’t always perfect. There were fights, misunderstandings, tired tones, and nights when distance made small problems feel way too heavy. So right here, on the very first page of this New Year, I want to say it clearly: every single past fight is forgiven, let go, and forgotten. We are not carrying old hurt, old pride, or old arguments into 2027.',
     'This year, I promise you fewer fights and so much more peace. When things get tense or stressful, I want to pause before reacting, listen with patience instead of stubbornness, speak gently even when I’m upset, and remember that it’s always you and me against the problem—never against each other. If we ever stumble, we won’t let silence drag out; we’ll apologize faster, understand deeper, and choose love over ego.',
+    'I also want you to know that I see how hard it really is for you to live out there in Magdeburg. Being so far from home, dealing with cold days, unfamiliar streets, pressure, and doing so much on your own takes a quiet strength most people don’t even notice. And whenever you catch yourself comparing your life, your pace, or yourself to other people—please pause and look at yourself through my eyes. You are not behind, and you don’t have to match anyone else’s timeline. You’re doing something genuinely brave every single day, and I am so proud of you.',
     'You deserve a love that feels safe, steady, and light—not heavy. And please don’t get sad about not getting physical flowers tonight. I know painted petals on a screen can’t sit in a vase on your desk in Magdeburg or smell like fresh roses, and I hate that I couldn’t hand them to you myself. But I promise I’ll make it up to you—with real tulips and roses right in your arms, and twice the hugs to match.',
     'So here is to our 2027: fewer fights, softer mornings, louder laughs, zero old grudges, and counting down the days until I finally make up for every missed bouquet in person. Thank you for being mine, Aishubee. Happy New Year, my heart.'
   ];
@@ -820,6 +821,81 @@
     'Still the most special person in my world, in every single year.',
     'Fresh page sealed. Counting down until I hand you real tulips & roses.'
   ];
+
+  /* ---------------------------------------------------------
+     Interactive 3D Folded Reassurance Note (Magdeburg + Comparison)
+     --------------------------------------------------------- */
+  const foldedBtn = document.getElementById('folded-note-btn');
+  const foldedInside = document.getElementById('folded-note-inside');
+  if (foldedBtn && foldedInside) {
+    foldedBtn.addEventListener('click', () => {
+      const isOpen = foldedInside.classList.toggle('is-open');
+      foldedBtn.setAttribute('aria-expanded', String(isOpen));
+      foldedInside.setAttribute('aria-hidden', String(!isOpen));
+      const hint = foldedBtn.querySelector('.fold-hint');
+      if (hint) hint.textContent = isOpen ? 'Tap to fold it back up ↑' : 'Tap to unfold this note ↓';
+      if (isOpen) {
+        const r = foldedBtn.getBoundingClientRect();
+        burstPetals(r.left + r.width / 2, r.bottom - 12, 20);
+        playSingleChime(659.25, 0.036);
+        setTimeout(() => playSingleChime(783.99, 0.03), 140);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Gentle Pointer / Tap Sparkle & Mini-Petal Trail
+     --------------------------------------------------------- */
+  const SPARK_COLORS = ['#e0c078', '#df9ba5', '#f2b5aa', '#c99db3'];
+  let lastSparkTime = 0;
+
+  function dropSpark(x, y, size = 7) {
+    const el = document.createElement('span');
+    el.className = 'tap-spark';
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    el.style.background = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+    el.style.setProperty('--sx', `${(Math.random() - 0.5) * 34}px`);
+    el.style.setProperty('--sy', `${-(Math.random() * 26 + 10)}px`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 920);
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const now = Date.now();
+      if (now - lastSparkTime < 140) return;
+      lastSparkTime = now;
+      dropSpark(e.clientX, e.clientY, Math.random() * 4 + 4);
+    }, { passive: true });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('input, textarea, button, a')) return;
+      for (let i = 0; i < 4; i++) {
+        dropSpark(e.clientX + (Math.random() - 0.5) * 14, e.clientY + (Math.random() - 0.5) * 14, Math.random() * 5 + 5);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Subtle 3D Tilt on Stem Cards (Desktop Pointer)
+     --------------------------------------------------------- */
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.stem-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-10px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
 
   /* ---------------------------------------------------------
      Interactive Clean Slate 2026 -> 2027 Ritual
