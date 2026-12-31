@@ -399,8 +399,6 @@
   const parchmentStage = document.getElementById('parchment-stage');
   const unrollAllBtn = document.getElementById('unroll-all-btn');
   const ribbonFill = document.getElementById('ribbon-fill');
-  const wingLeft = document.getElementById('wrap-wing-left');
-  const wingRight = document.getElementById('wrap-wing-right');
   const bouquetFrame = document.getElementById('bouquet-frame');
   const flightTrace = document.getElementById('flight-trace');
   const paperPlane = document.getElementById('paper-plane');
@@ -428,13 +426,6 @@
     // Left vertical ribbon progress
     if (ribbonFill) {
       ribbonFill.style.height = `${(totalProgress * 100).toFixed(2)}%`;
-    }
-
-    // Hero kraft-paper wrapping wings unfold as you scroll down
-    const heroRatio = Math.min(1, Math.max(0, scrollY / (winH * 0.75)));
-    if (wingLeft && wingRight) {
-      wingLeft.style.transform = `translate(${-heroRatio * 34}px, ${heroRatio * 18}px) rotate(${-11 - heroRatio * 14}deg)`;
-      wingRight.style.transform = `translate(${heroRatio * 34}px, ${heroRatio * 18}px) rotate(${11 + heroRatio * 14}deg)`;
     }
 
     // Unrolling Parchment Scroll Letter
