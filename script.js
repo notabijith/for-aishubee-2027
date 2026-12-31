@@ -401,12 +401,6 @@
   const ribbonFill = document.getElementById('ribbon-fill');
   const wingLeft = document.getElementById('wrap-wing-left');
   const wingRight = document.getElementById('wrap-wing-right');
-  const tissueLeft = document.getElementById('wrap-tissue-left');
-  const tissueRight = document.getElementById('wrap-tissue-right');
-  const peekTL = document.getElementById('peek-tl');
-  const peekTR = document.getElementById('peek-tr');
-  const peekBL = document.getElementById('peek-bl');
-  const peekBR = document.getElementById('peek-br');
   const bouquetFrame = document.getElementById('bouquet-frame');
   const flightTrace = document.getElementById('flight-trace');
   const paperPlane = document.getElementById('paper-plane');
@@ -436,21 +430,11 @@
       ribbonFill.style.height = `${(totalProgress * 100).toFixed(2)}%`;
     }
 
-    // Hero kraft-paper & tissue wrapping wings + peeking stems fan out as you scroll down
+    // Hero kraft-paper wrapping wings unfold as you scroll down
     const heroRatio = Math.min(1, Math.max(0, scrollY / (winH * 0.75)));
     if (wingLeft && wingRight) {
-      wingLeft.style.transform = `translate(${-heroRatio * 40}px, ${heroRatio * 20}px) rotate(${-11 - heroRatio * 15}deg)`;
-      wingRight.style.transform = `translate(${heroRatio * 40}px, ${heroRatio * 20}px) rotate(${11 + heroRatio * 15}deg)`;
-    }
-    if (tissueLeft && tissueRight) {
-      tissueLeft.style.transform = `translate(${-heroRatio * 28}px, ${-heroRatio * 8}px) rotate(${-18 - heroRatio * 12}deg)`;
-      tissueRight.style.transform = `translate(${heroRatio * 28}px, ${-heroRatio * 8}px) rotate(${18 + heroRatio * 12}deg)`;
-    }
-    if (peekTL && peekTR && peekBL && peekBR) {
-      peekTL.style.transform = `translate(${-heroRatio * 34}px, ${-heroRatio * 22}px) rotate(${-28 - heroRatio * 14}deg) scale(${1 + heroRatio * 0.08})`;
-      peekTR.style.transform = `translate(${heroRatio * 34}px, ${-heroRatio * 22}px) rotate(${26 + heroRatio * 14}deg) scaleX(-1) scale(${1 + heroRatio * 0.08})`;
-      peekBL.style.transform = `translate(${-heroRatio * 30}px, ${heroRatio * 14}px) rotate(${-36 - heroRatio * 10}deg)`;
-      peekBR.style.transform = `translate(${heroRatio * 28}px, ${heroRatio * 14}px) rotate(${22 + heroRatio * 10}deg)`;
+      wingLeft.style.transform = `translate(${-heroRatio * 34}px, ${heroRatio * 18}px) rotate(${-11 - heroRatio * 14}deg)`;
+      wingRight.style.transform = `translate(${heroRatio * 34}px, ${heroRatio * 18}px) rotate(${11 + heroRatio * 14}deg)`;
     }
 
     // Unrolling Parchment Scroll Letter
@@ -542,50 +526,14 @@
     });
   });
 
-  // Gentle mouse parallax + interactive click-to-bloom burst on hero bouquet
+  // Gentle mouse parallax on hero bouquet
   const heroSection = document.getElementById('hero');
-  const tapHint = document.getElementById('bouquet-tap-hint');
   if (heroSection && bouquetFrame && window.matchMedia('(pointer: fine)').matches) {
     heroSection.addEventListener('mousemove', (e) => {
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-      bouquetFrame.style.marginLeft = `${nx * 12}px`;
-      bouquetFrame.style.marginTop = `${ny * 9}px`;
-    });
-  }
-
-  if (bouquetFrame) {
-    const BLOOM_LINES = [
-      'A fresh bloom just for you, Aishubee ♥',
-      'More tulips & roses coming your way in person ✨',
-      'Sent with love from Ernakulam to Magdeburg',
-      'Tap again whenever you want more petals'
-    ];
-    let bloomCount = 0;
-
-    const triggerBloom = () => {
-      const rect = bouquetFrame.getBoundingClientRect();
-      burstPetals(rect.left + rect.width / 2, rect.top + rect.height * 0.38, 38);
-      showerPetalsFromTop(20);
-      bouquetFrame.classList.remove('is-blooming');
-      void bouquetFrame.offsetWidth;
-      bouquetFrame.classList.add('is-blooming');
-      playSingleChime(523.25, 0.036);
-      setTimeout(() => playSingleChime(659.25, 0.032), 110);
-      setTimeout(() => playSingleChime(783.99, 0.028), 220);
-      if (tapHint) {
-        tapHint.textContent = BLOOM_LINES[bloomCount % BLOOM_LINES.length];
-        bloomCount++;
-      }
-      setTimeout(() => bouquetFrame.classList.remove('is-blooming'), 700);
-    };
-
-    bouquetFrame.addEventListener('click', triggerBloom);
-    bouquetFrame.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerBloom();
-      }
+      bouquetFrame.style.marginLeft = `${nx * 10}px`;
+      bouquetFrame.style.marginTop = `${ny * 8}px`;
     });
   }
 
